@@ -7,7 +7,7 @@ export const site = {
   // TODO(before launch): replace with the real support inbox.
   contactEmail: 'divacacampusupdate@gmail.com',
   // Early access sign-ups are emailed here (via FormSubmit unless PUBLIC_FORM_ENDPOINT is set).
-  formEmail: 'info@campusupdate.divacatech.com',
+  formEmail: 'divacacampusupdate@gmail.com',
   links: {
     app: '#',            // "Go to app"
     earlyAccess: '#early-access',    // "Get early access" → scrolls to the sign-up section
