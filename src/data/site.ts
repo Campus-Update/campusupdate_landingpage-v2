@@ -15,6 +15,7 @@ export const site = {
     privacy: '/privacy',
     terms: '/terms',
     cookies: '/cookies',
+    deleteAccount: '/delete-account',
     // Store pages. Leave null until the app is live - the buttons then show "Coming soon".
     appStore: null as string | null,
     playStore: null as string | null,
