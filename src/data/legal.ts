@@ -1,41 +1,68 @@
 // Legal page copy. DRAFTS - have a lawyer review before launch (see TODOs in README / chat).
 export type Block = { p: string } | { ul: string[] };
 export type Section = { id: string; title: string; body: Block[] };
-export const legalUpdated = '22 October 2026';
+export const legalUpdated = '3 December 2026';
 
 export const privacy: Section[] = [
   { id: 'who-we-are', title: 'Who we are', body: [
-    { p: 'Campus Update is an app that lets schools publish verified news, announcements, events and the academic calendar to their students and staff. This policy explains what personal data we collect, why, and the choices you have. It covers this website and the Campus Update app.' },
-    { p: 'We are currently piloting with the Computer Science department at FOCIT. Our principal place of operation is Nigeria, and we handle personal data in line with the Nigeria Data Protection Act 2023.' },
+    { p: 'Campus Update is an app that lets schools publish verified news, announcements, events and the academic calendar to their students and staff. It is run by Divaca Tech Digital Solutions Limited, a company based in Nigeria ("we", "us"). This policy explains what personal data we collect, why, who handles it and the choices you have. It covers the Campus Update app on Android and iOS and this website.' },
+    { p: 'We handle personal data in line with the Nigeria Data Protection Act 2023.' },
   ]},
   { id: 'what-we-collect', title: 'What we collect', body: [
-    { p: 'On this website, if you join the early access list, we collect:' },
-    { ul: ['Your full name and email address.', 'Whether you are a student, staff member or school admin.', 'Technical data your browser sends automatically, such as your IP address and device type, which our hosting provider keeps in short-lived server logs.'] },
-    { p: 'In the app, we collect the information needed to give you your school’s content: your account details, your school, faculty, department and level, and your notification preferences. We do not sell your personal data.' },
+    { p: 'When you create an account and use the app, we collect:' },
+    { ul: [
+      'Your name, email address and password.',
+      'Whether you are a student or a member of staff, your school, and your matric or staff number.',
+      'Your faculty, department and level, so we can show you the right content.',
+      'A profile photo, if you choose to add one.',
+      'Your notification and feed preferences.',
+      'A push notification token for each phone you sign in on, the type of phone (Android or iOS), and whether an alert was delivered and opened.',
+      'Technical data needed to run the service, such as your IP address and error logs.',
+    ] },
+    { p: 'Posts you save stay on your phone; we do not upload them. The app does not collect your location, contacts or photos other than a profile photo you pick yourself, and it does not use advertising identifiers.' },
+    { p: 'On this website, if you join the early access list, we collect your name, email address and whether you are a student, staff member or school admin. Our hosting provider also keeps short-lived server logs, such as your IP address and browser type.' },
   ]},
   { id: 'how-we-use-it', title: 'How we use it', body: [
-    { ul: ['To contact you about early access and the launch.', 'To show you only the content your school has published for you, and to send push alerts when your school chooses to send one.', 'To keep the service secure, fix problems and prevent misuse.', 'To meet our legal obligations.'] },
+    { ul: [
+      'To create and manage your account and sign you in.',
+      'To show you the news, events and announcements your school has published for your faculty, department and level.',
+      'To send push notifications when your school publishes something for you, including urgent alerts.',
+      'To answer your questions and support requests.',
+      'To keep the service secure, fix problems and prevent misuse.',
+      'To contact you about early access and the launch, if you joined the list on this website.',
+      'To meet our legal obligations.',
+    ] },
+    { p: 'We do not sell your personal data, and we do not use it for advertising.' },
   ]},
   { id: 'legal-basis', title: 'Why we may process it', body: [
-    { p: 'We process your data with your consent (for example, when you join the early access list), to provide the service you asked for, to meet legal obligations, and for our legitimate interests in running and securing Campus Update. You can withdraw consent at any time.' },
+    { p: 'We process your data to provide the service you signed up for, with your consent (for example, for push notifications and the early access list), to meet legal obligations, and for our legitimate interests in running and securing Campus Update. You can withdraw consent at any time, for example by turning off notifications in your phone settings.' },
   ]},
   { id: 'sharing', title: 'Who we share it with', body: [
-    { p: 'Your school sees the information needed to publish content to the right people. We also use trusted service providers, such as hosting and email delivery, who may only process data on our instructions. We never share your data with advertisers. We may disclose data where the law requires it.' },
+    { p: 'Your school’s administrators can see the account details needed to publish content to the right people, such as your faculty, department and level.' },
+    { p: 'We use service providers who process data only on our instructions:' },
+    { ul: [
+      'Cloud hosting and storage providers, which run our servers and store profile photos.',
+      'Google Firebase Cloud Messaging, and Apple Push Notification service on iPhone, which deliver push notifications.',
+      'Vercel, which hosts this website, and FormSubmit, which delivers early access sign-ups to our inbox.',
+    ] },
+    { p: 'We never share your data with advertisers or data brokers. We may disclose data where the law requires it.' },
   ]},
   { id: 'retention', title: 'How long we keep it', body: [
-    { p: 'We keep early access details until the pilot and launch communications are complete, or until you ask us to remove them. Account data is kept while your account is active and for a reasonable period afterwards, unless the law requires longer.' },
+    { p: 'We keep your account data while your account is active. When you delete your account, we delete your personal data, except records we must keep by law, such as security logs, which we keep for up to 90 days. When you sign out, we remove that phone’s push notification token.' },
+    { p: 'We keep early access details until launch communications are complete, or until you ask us to remove them.' },
   ]},
   { id: 'security', title: 'Security', body: [
-    { p: 'We use reasonable technical and organisational measures to protect your data, including restricting publishing to authorised school admins and separating each school’s content. No system is perfectly secure, so we cannot guarantee absolute security.' },
+    { p: 'Data sent between the app and our servers is encrypted in transit. Your sign-in tokens are kept in your phone’s secure storage. Only authorised school administrators can publish content, and each school’s content is kept separate. No system is perfectly secure, so we cannot guarantee absolute security.' },
   ]},
   { id: 'your-rights', title: 'Your rights', body: [
-    { p: 'You can ask us to access, correct or delete your personal data, to restrict or object to how we use it, and to give you a copy of it. You can also withdraw consent and unsubscribe from emails at any time. To make a request, email us using the address at the bottom of this page. You also have the right to complain to the Nigeria Data Protection Commission.' },
+    { p: 'You can ask us to access, correct or delete your personal data, to restrict or object to how we use it, and to give you a copy of it. You can correct most details yourself in the app under Profile.' },
+    { p: 'You can delete your account in the app under Profile, Delete account, or by following the steps on our Delete your account page (campusupdate.divacatech.com/delete-account). For any other request, email us at the address at the bottom of this page. You also have the right to complain to the Nigeria Data Protection Commission.' },
   ]},
   { id: 'children', title: 'Children', body: [
-    { p: 'Campus Update is built for university students and staff. It is not directed at young children, and we do not knowingly collect their personal data.' },
+    { p: 'Campus Update is built for students and staff of universities and other higher institutions. It is not directed at children under 13, and we do not knowingly collect their personal data. If you believe a child has given us personal data, contact us and we will delete it.' },
   ]},
   { id: 'changes', title: 'Changes to this policy', body: [
-    { p: 'We may update this policy as the product grows. We will change the date at the top and, for significant changes, tell you by email or in the app.' },
+    { p: 'We may update this policy as the product grows. We will change the date at the top and, for significant changes, tell you in the app or by email.' },
   ]},
 ];
 
