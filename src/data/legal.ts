@@ -88,3 +88,19 @@ export const cookies: Section[] = [
     { p: 'If we introduce optional cookies, such as analytics, this page will list each one and you will be able to accept or decline them. We will update the date below when that happens.' },
   ]},
 ];
+
+export const deleteAccount: Section[] = [
+  { id: 'in-the-app', title: 'Delete it in the app', body: [
+    { p: 'This is the quickest way. Your account is deleted straight away.' },
+    { ul: ['Open Campus Update and sign in.', 'Go to Profile.', 'Tap Delete account, then confirm.'] },
+  ]},
+  { id: 'without-the-app', title: 'Delete it without the app', body: [
+    { p: 'If you no longer have the app, email divacacampusupdate@gmail.com from the address you signed up with, with the subject "Delete my account". We will delete your account within 7 days and reply to confirm.' },
+  ]},
+  { id: 'what-is-deleted', title: 'What is deleted', body: [
+    { ul: ['Your name, email address and password.', 'Your matric or staff number, faculty, department and level.', 'Your profile photo.', 'Your saved posts and notification settings.', 'The push notification token for each phone you signed in on.'] },
+  ]},
+  { id: 'what-is-kept', title: 'What is kept', body: [
+    { p: 'News, events and announcements are published by your school, not by you, so they stay in the app after your account is deleted. We may keep records we are required to keep by law, such as security logs, for up to 90 days.' },
+  ]},
+];

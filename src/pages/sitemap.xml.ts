@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 
 // Public, indexable pages only (the 404 is excluded).
-const paths = ['/', '/privacy', '/terms', '/cookies'];
+const paths = ['/', '/privacy', '/terms', '/cookies', '/delete-account'];
 
 export const GET: APIRoute = ({ site }) => {
   const base = site ?? new URL('https://campusupdate.com');

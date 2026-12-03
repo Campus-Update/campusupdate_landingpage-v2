@@ -5,9 +5,9 @@ export const site = {
   tagline: 'Verified campus news, straight from your school to your phone.',
   // TODO(decide-later): wire these to the real destinations.
   // TODO(before launch): replace with the real support inbox.
-  contactEmail: 'info@campusupdate.divacatech.com',
+  contactEmail: 'divacacampusupdate@gmail.com',
   // Early access sign-ups are emailed here (via FormSubmit unless PUBLIC_FORM_ENDPOINT is set).
-  formEmail: 'info@campusupdate.divacatech.com',
+  formEmail: 'divacacampusupdate@gmail.com',
   links: {
     app: '#',            // "Go to app"
     earlyAccess: '#early-access',    // "Get early access" → scrolls to the sign-up section
@@ -15,6 +15,7 @@ export const site = {
     privacy: '/privacy',
     terms: '/terms',
     cookies: '/cookies',
+    deleteAccount: '/delete-account',
     // Store pages. Leave null until the app is live - the buttons then show "Coming soon".
     appStore: null as string | null,
     playStore: null as string | null,

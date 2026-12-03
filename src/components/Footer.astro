@@ -1,7 +1,7 @@
 ---
 import {
   XLogo, InstagramLogo, LinkedinLogo, Path, Sparkle, DeviceMobile, Question,
-  RocketLaunch, Buildings, ArrowSquareOut, ShieldCheck, FileText, Cookie, ArrowUp,
+  RocketLaunch, Buildings, ArrowSquareOut, ShieldCheck, FileText, Cookie, UserMinus, ArrowUp,
 } from '@phosphor-icons/react';
 import Logo from './Logo.astro';
 import { site } from '../data/site';
@@ -30,6 +30,7 @@ const groups = [
       { label: 'Privacy Policy', href: site.links.privacy, Icon: ShieldCheck },
       { label: 'Terms of Service', href: site.links.terms, Icon: FileText },
       { label: 'Cookie Settings', href: site.links.cookies, Icon: Cookie },
+      { label: 'Delete Account', href: site.links.deleteAccount, Icon: UserMinus },
     ],
   },
 ];
