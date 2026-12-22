@@ -17,8 +17,8 @@ export const site = {
     cookies: '/cookies',
     deleteAccount: '/delete-account',
     // Store pages. Leave null until the app is live - the buttons then show "Coming soon".
-    appStore: null as string | null,
-    playStore: null as string | null,
+    appStore: 'https://apps.apple.com/ng/app/campus-update/id6841715994' as string | null,
+    playStore: 'https://play.google.com/store/apps/details?id=com.divacatech.campus_update' as string | null,
     x: 'https://x.com/_campusupdate',
     instagram: 'https://www.instagram.com/divacacampusupdate/',
     linkedin: 'https://www.linkedin.com/company/campus-update/',
