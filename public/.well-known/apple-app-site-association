@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["J23ZGGGFCJ.com.divacatech.campusUpdate"],
+        "components": [
+          { "/": "/news/*", "comment": "A shared news article" },
+          { "/": "/events/*", "comment": "A shared event" }
+        ]
+      }
+    ]
+  }
+}

@@ -4,13 +4,13 @@
   "installCommand": "pnpm install",
   "outputDirectory": "dist",
   "rewrites": [
+    { "source": "/news/:id", "destination": "/shared-post/index.html" },
+    { "source": "/events/:id", "destination": "/shared-post/index.html" }
+  ],
+  "headers": [
     {
-      "source": "/news/:id",
-      "destination": "/shared-post/index.html"
-    },
-    {
-      "source": "/events/:id",
-      "destination": "/shared-post/index.html"
+      "source": "/.well-known/apple-app-site-association",
+      "headers": [{ "key": "Content-Type", "value": "application/json" }]
     }
   ]
 }

@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.divacatech.campus_update",
+      "sha256_cert_fingerprints": [
+        "F1:73:02:16:96:20:D5:69:25:3F:C0:4C:43:D7:17:CA:D8:73:B0:60:68:B4:1C:EA:73:C3:8A:B6:FF:C3:07:E9"
+      ]
+    }
+  }
+]
