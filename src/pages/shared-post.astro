@@ -1,0 +1,54 @@
+---
+// Where a shared post link (/news/<id>, /events/<id>) lands when the app
+// isn't installed, or is too old to open links. vercel.json rewrites those
+// paths here; with the current app installed the phone opens the app instead
+// and this page is never shown.
+import { AppleLogo, GooglePlayLogo, ShareNetwork } from '@phosphor-icons/react';
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { badgeVariants } from '@/components/ui/badge';
+import { site } from '../data/site';
+
+const stores = [
+  { name: 'App Store', kicker: 'Download on the', href: site.links.appStore, Icon: AppleLogo },
+  { name: 'Google Play', kicker: 'Get it on', href: site.links.playStore, Icon: GooglePlayLogo },
+].filter((s) => s.href);
+const storeBase = 'inline-flex h-14 min-w-[10.5rem] items-center gap-3 rounded-[14px] bg-ink px-4 text-white no-underline transition-opacity hover:opacity-90';
+---
+<Layout
+  title="Open this post in Campus Update"
+  description="Someone shared a post from Campus Update. Get the app to read it."
+  noindex
+>
+  <Header />
+  <main id="main" class="wrap relative isolate flex min-h-[70svh] flex-col items-center justify-center py-[clamp(56px,10vw,140px)] text-center">
+    <div aria-hidden="true" class="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[420px] w-[min(900px,100%)] -translate-x-1/2 -translate-y-[60%] bg-[radial-gradient(ellipse_at_center,#EEEDFD_0%,rgba(238,237,253,0)_70%)]"></div>
+
+    <p class={badgeVariants({ variant: 'tag' })}>
+      <ShareNetwork weight="fill" aria-hidden="true" />
+      Shared from Campus Update
+    </p>
+
+    <h1 class="mt-6 max-w-[14em] text-[clamp(30px,4vw,56px)] leading-[1.08] text-ink">
+      Read this post in the app.
+    </h1>
+    <p class="mt-5 max-w-[30em] text-[18px] leading-[1.6] text-gray">
+      Posts on Campus Update come straight from your school, so they open in the app. Get it, sign in with your school account, then tap the link again.
+    </p>
+
+    <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+      {stores.map(({ name, kicker, href, Icon }) => (
+        <a class={storeBase} href={href}>
+          <Icon weight="fill" class="size-7" aria-hidden="true" />
+          <span class="text-left leading-tight"><span class="block text-[11px] opacity-80">{kicker}</span><span class="block text-[16px] font-semibold">{name}</span></span>
+        </a>
+      ))}
+    </div>
+
+    <p class="mt-8 max-w-[30em] text-[15px] leading-[1.6] text-gray">
+      Already have the app? Update it to the latest version and the link will open there.
+    </p>
+  </main>
+  <Footer />
+</Layout>

@@ -1,1 +1,16 @@
-{ "framework": "astro", "buildCommand": "pnpm build", "installCommand": "pnpm install", "outputDirectory": "dist" }
+{
+  "framework": "astro",
+  "buildCommand": "pnpm build",
+  "installCommand": "pnpm install",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/news/:id",
+      "destination": "/shared-post/index.html"
+    },
+    {
+      "source": "/events/:id",
+      "destination": "/shared-post/index.html"
+    }
+  ]
+}
