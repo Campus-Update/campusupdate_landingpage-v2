@@ -11,6 +11,7 @@ import GetApp from '../components/GetApp.astro';
 import Faq from '../components/Faq.astro';
 import EarlyAccess from '../components/EarlyAccess.astro';
 import Footer from '../components/Footer.astro';
+import Snow from '../components/Snow.astro';
 import { faqs, site } from '../data/site';
 
 const origin = (Astro.site ?? new URL('https://campusupdate.com')).toString().replace(/\/$/, '');
@@ -49,4 +50,5 @@ const jsonLd = {
     <EarlyAccess />
   </main>
   <Footer />
+  <Snow />
 </Layout>

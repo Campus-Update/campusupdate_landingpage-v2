@@ -4,6 +4,8 @@ import { ArrowRight } from '@phosphor-icons/react';
 import { buttonVariants } from '@/components/ui/button';
 import { site } from '../data/site';
 import dashboard from '../assets/img/hero-dashboard.jpg';
+// Phones: both buttons share one row (they stack only if the screen is too narrow).
+const phoneBtn = 'max-sm:flex-1 max-sm:gap-1.5 max-sm:px-3 max-sm:text-[clamp(13px,3.7vw,15px)]';
 ---
 <section class="mt-6 grid overflow-x-clip grid-cols-1 items-stretch lg:min-h-[min(840px,calc(100svh-88px))] lg:grid-cols-2">
   <div class="self-center px-[var(--gutter)] pt-8 pb-10 lg:max-w-[calc(50vw+80px)] lg:py-12 lg:pr-8 lg:pl-[max(var(--gutter),calc((100vw_-_var(--container))/2))]">
@@ -13,13 +15,13 @@ import dashboard from '../assets/img/hero-dashboard.jpg';
     <p style="--i:1" class="rise mt-7 max-w-[34em] text-[clamp(17px,1.35vw,21px)] leading-[1.75]">
       Official news, urgent alerts, events and the academic calendar, straight from your school to your phone.
     </p>
-    <div style="--i:2" class="rise mt-10 flex flex-wrap items-center gap-5">
-      <a class={buttonVariants({ variant: 'brand', size: 'lg' })} href={site.links.earlyAccess}>
+    <div style="--i:2" class="rise mt-10 flex flex-wrap items-center gap-2 sm:gap-5">
+      <a class={`${buttonVariants({ variant: 'brand', size: 'lg' })} ${phoneBtn}`} href={site.links.earlyAccess}>
         Get early access
         <ArrowRight weight="bold" aria-hidden="true" />
       </a>
       <span class="hidden h-7 w-px bg-[#d0d5dd] sm:block" aria-hidden="true"></span>
-      <a class={buttonVariants({ variant: 'soft', size: 'lg' })} href={site.links.bringToSchool}>
+      <a class={`${buttonVariants({ variant: 'soft', size: 'lg' })} ${phoneBtn}`} href={site.links.bringToSchool}>
         Bring it to my school
       </a>
     </div>

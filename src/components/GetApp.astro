@@ -1,7 +1,6 @@
 ---
-import { ArrowRight, AppleLogo, GooglePlayLogo, DeviceMobile } from '@phosphor-icons/react';
+import { AppleLogo, GooglePlayLogo, DeviceMobile } from '@phosphor-icons/react';
 import { badgeVariants } from '@/components/ui/badge';
-import { buttonVariants } from '@/components/ui/button';
 import GetAppPhone from './GetAppPhone';
 import { site } from '../data/site';
 
@@ -9,7 +8,7 @@ const stores = [
   { name: 'App Store', kicker: 'Download on the', href: site.links.appStore, Icon: AppleLogo },
   { name: 'Google Play', kicker: 'Get it on', href: site.links.playStore, Icon: GooglePlayLogo },
 ];
-const storeBase = 'inline-flex h-14 min-w-[10.5rem] items-center gap-3 rounded-[14px] bg-ink px-4 text-white no-underline';
+const storeBase = 'inline-flex h-14 min-w-[10.5rem] items-center gap-3 rounded-[14px] border border-black bg-gradient-to-b from-[#3A3A3F] to-[#161618] px-4 text-white no-underline shadow-[inset_0_2px_0_rgba(255,255,255,0.2),inset_0_-1px_2px_rgba(0,0,0,0.4),0_0_0_1px_rgba(0,0,0,0.08),0_3px_4px_rgba(0,0,0,0.2)] max-sm:h-12 max-sm:min-w-0 max-sm:flex-1 max-sm:gap-2 max-sm:rounded-[10px] max-sm:px-3 max-sm:whitespace-nowrap';
 ---
 <section class="wrap py-[clamp(48px,6vw,90px)]" id="get-app" aria-labelledby="get-app-title">
   <div class="grid grid-cols-1 items-center gap-10 overflow-hidden rounded-[28px] bg-lavender p-6 sm:rounded-[36px] sm:p-10 lg:grid-cols-2 lg:gap-16 lg:p-[clamp(40px,4.5vw,72px)]">
@@ -25,23 +24,17 @@ const storeBase = 'inline-flex h-14 min-w-[10.5rem] items-center gap-3 rounded-[
         Open the app to read official news, urgent alerts, events and your academic calendar. Everything labelled, everything from your school.
       </p>
 
-      <div class="mt-8">
-        <a class={buttonVariants({ variant: 'brand', size: 'lg' })} href={site.links.app}>
-          Open the app
-          <ArrowRight weight="bold" aria-hidden="true" />
-        </a>
-      </div>
-      <div class="mt-4 flex flex-wrap items-center gap-3">
+      <div class="mt-8 flex flex-wrap items-center gap-2 sm:gap-3">
         {stores.map(({ name, kicker, href, Icon }) =>
           href ? (
             <a class={`${storeBase} transition-opacity hover:opacity-90`} href={href}>
-              <Icon weight="fill" class="size-7" aria-hidden="true" />
-              <span class="leading-tight"><span class="block text-[11px] opacity-80">{kicker}</span><span class="block text-[16px] font-semibold">{name}</span></span>
+              <Icon weight="fill" class="size-7 max-sm:size-5.5" aria-hidden="true" />
+              <span class="leading-tight"><span class="block text-[11px] max-sm:text-[10px] opacity-80">{kicker}</span><span class="block text-[16px] font-semibold max-sm:text-[14px]">{name}</span></span>
             </a>
           ) : (
-            <span class={`${storeBase} cursor-not-allowed !bg-[#5C5B6A]`} role="img" aria-label={`${name}: coming soon`}>
-              <Icon weight="fill" class="size-7" aria-hidden="true" />
-              <span class="leading-tight"><span class="block text-[11px]">Coming soon</span><span class="block text-[16px] font-semibold">{name}</span></span>
+            <span class={`${storeBase} cursor-not-allowed !bg-none !bg-[#5C5B6A]`} role="img" aria-label={`${name}: coming soon`}>
+              <Icon weight="fill" class="size-7 max-sm:size-5.5" aria-hidden="true" />
+              <span class="leading-tight"><span class="block text-[11px] max-sm:text-[10px]">Coming soon</span><span class="block text-[16px] font-semibold max-sm:text-[14px]">{name}</span></span>
             </span>
           ),
         )}

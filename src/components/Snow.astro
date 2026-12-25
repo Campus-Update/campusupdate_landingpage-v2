@@ -1,0 +1,104 @@
+---
+// Falling snow over the page. Decorative only: it never blocks clicks and is hidden from screen readers.
+// To remove it, delete <Snow /> (and its import) from src/pages/index.astro.
+---
+<canvas data-snow aria-hidden="true" class="pointer-events-none fixed inset-0 z-30 size-full"></canvas>
+
+<script>
+  // Easy settings
+  const COLOR = '#A5A0FF'; // soft brand lilac: white flakes would be invisible on the white page
+  const MAX_FLAKES = 90; // on large screens; phones get fewer
+  const SPEED = 1; // 0.5 = slower, 2 = faster
+
+  type Flake = { x: number; y: number; size: number; fall: number; sway: number; phase: number; angle: number; spin: number; alpha: number; crystal: boolean };
+
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-snow]');
+  const ctx = canvas?.getContext('2d');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (canvas && ctx) {
+    let w = 0;
+    let h = 0;
+    let flakes: Flake[] = [];
+    let frame = 0;
+    let last = 0;
+
+    const rand = (min: number, max: number) => min + Math.random() * (max - min);
+    const make = (y: number): Flake => {
+      const crystal = Math.random() < 0.4;
+      const size = crystal ? rand(5, 10) : rand(1.5, 3.5);
+      return {
+        x: rand(0, w), y, size, crystal,
+        fall: crystal ? rand(35, 65) : rand(20, 50), // pixels per second
+        sway: rand(8, 24), phase: rand(0, Math.PI * 2),
+        angle: rand(0, Math.PI), spin: rand(-0.5, 0.5), alpha: rand(0.45, 0.9),
+      };
+    };
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.min(MAX_FLAKES, Math.round(w / 14));
+      flakes = flakes.slice(0, count).map((f) => ({ ...f, x: Math.min(f.x, w) }));
+      while (flakes.length < count) flakes.push(make(rand(0, h)));
+    };
+
+    const draw = (f: Flake) => {
+      ctx.save();
+      ctx.globalAlpha = f.alpha;
+      ctx.translate(f.x + Math.sin(f.phase) * f.sway, f.y);
+      ctx.beginPath();
+      if (f.crystal) {
+        ctx.rotate(f.angle);
+        for (let i = 0; i < 6; i++) {
+          ctx.moveTo(0, 0);
+          ctx.lineTo(0, -f.size);
+          ctx.moveTo(-f.size * 0.28, -f.size * 0.85);
+          ctx.lineTo(0, -f.size * 0.55);
+          ctx.lineTo(f.size * 0.28, -f.size * 0.85);
+          ctx.rotate(Math.PI / 3);
+        }
+        ctx.stroke();
+      } else {
+        ctx.arc(0, 0, f.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    };
+
+    const tick = (now: number) => {
+      const dt = Math.min((now - last) / 1000, 0.05); // no jump after switching tabs
+      last = now;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = ctx.strokeStyle = COLOR;
+      ctx.lineWidth = 1.2;
+      ctx.lineCap = 'round';
+      for (const f of flakes) {
+        f.y += f.fall * SPEED * dt;
+        f.phase += 0.8 * dt;
+        f.angle += f.spin * dt;
+        if (f.y > h + 12) Object.assign(f, make(-12));
+        draw(f);
+      }
+      frame = requestAnimationFrame(tick);
+    };
+
+    // Respect the visitor's "reduce motion" setting, including if it changes while the page is open.
+    const update = () => {
+      cancelAnimationFrame(frame);
+      ctx.clearRect(0, 0, w, h);
+      if (reduced.matches) return;
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    };
+
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    reduced.addEventListener('change', update);
+    update();
+  }
+</script>

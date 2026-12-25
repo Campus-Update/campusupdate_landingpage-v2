@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { buttonVariants } from '@/components/ui/button';
-import { ArrowRight } from '@phosphor-icons/react';
+import { ArrowRight, CalendarDots, Megaphone, Newspaper, Ticket } from '@phosphor-icons/react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import PhoneMockup from '@/components/PhoneMockup';
 import NewsScreen from '@/components/app-screens/NewsScreen';
@@ -17,6 +17,17 @@ interface Props {
   /** Where the CTA under the copy points. */
   ctaHref?: string;
 }
+
+/** Icons shown in the small phone chips, by feature id. */
+const icons = { news: Newspaper, announcements: Megaphone, events: Ticket, calendar: CalendarDots } as const;
+
+// Phones only: separate raised chips that wrap. From 640px up the tabs stay one pill-shaped bar.
+const chip = [
+  'max-sm:h-9 max-sm:gap-1.5 max-sm:rounded-[10px] max-sm:border max-sm:border-ink/12 max-sm:bg-[#F8F8FB] max-sm:px-3 max-sm:text-[13px] max-sm:font-medium',
+  'max-sm:shadow-[inset_0_2px_0_#fff,inset_0_-1px_2px_rgba(16,24,40,0.06),0_1px_1px_rgba(16,24,40,0.18),0_2px_4px_rgba(16,24,40,0.08)]',
+  'max-sm:data-[state=active]:border-[#3A32B8] max-sm:data-[state=active]:bg-indigo max-sm:data-[state=active]:bg-gradient-to-b max-sm:data-[state=active]:from-[#625AEE] max-sm:data-[state=active]:to-[#443BD0] max-sm:data-[state=active]:text-white',
+  'max-sm:data-[state=active]:shadow-[inset_0_2px_0_rgba(255,255,255,0.24),inset_0_-1px_2px_rgba(0,0,0,0.25),0_0_0_1px_rgba(79,70,229,0.12),0_3px_4px_rgba(32,28,92,0.24)]',
+].join(' ');
 
 /** Feature tabs: each tab swaps the phone to its own app screen. */
 export default function FeatureTabs({ features, photo, ctaHref = '#early-access' }: Props) {
@@ -45,13 +56,19 @@ export default function FeatureTabs({ features, photo, ctaHref = '#early-access'
     >
       <div className="flex min-w-0 flex-col justify-between gap-12">
         <div>
-          <TabsList aria-label="Campus Update features" className="grid w-full grid-cols-2 gap-1.5 rounded-[28px] p-1.5 sm:inline-flex sm:w-fit sm:gap-1 sm:rounded-full sm:p-2.5">
-            {features.map((f) => (
-              <TabsTrigger key={f.id} value={f.id} className="h-11 px-3 text-[15px] sm:h-12 sm:px-6 sm:text-[17px]">{f.tab}</TabsTrigger>
-            ))}
+          <TabsList aria-label="Campus Update features" className="max-sm:flex max-sm:w-full max-sm:flex-wrap max-sm:justify-center max-sm:gap-2 max-sm:overflow-visible max-sm:rounded-none max-sm:bg-transparent max-sm:p-0 max-sm:shadow-none">
+            {features.map((f) => {
+              const Icon = icons[f.id as keyof typeof icons];
+              return (
+                <TabsTrigger key={f.id} value={f.id} className={chip}>
+                  {Icon && <Icon weight="fill" aria-hidden="true" className="size-4 sm:hidden" />}
+                  {f.tab}
+                </TabsTrigger>
+              );
+            })}
           </TabsList>
           {features.map((f, i) => (
-            <TabsContent key={f.id} value={f.id} className="mt-12 max-w-[30em]">
+            <TabsContent key={f.id} value={f.id} className="mt-8 max-w-[30em] sm:mt-12">
               <span className="text-[15px] font-semibold tabular-nums text-gray">{String(i + 1).padStart(2, '0')}</span>
               <h3 className="mt-3 text-[clamp(30px,3.1vw,48px)] leading-[1.1]">{f.title}</h3>
               <p className="mt-5 max-w-[27em] text-[18px] leading-[1.6] text-gray">{f.text}</p>

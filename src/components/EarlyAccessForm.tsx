@@ -1,8 +1,11 @@
 import * as React from 'react';
 import { ArrowRight, CheckCircle, SpinnerGap } from '@phosphor-icons/react';
+import { buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Select, SelectContent, SelectItem, SelectTrigger } from '@/components/ui/select';
+import UniversityPicker from '@/components/UniversityPicker';
 import { cn } from '@/lib/utils';
 import { site } from '@/data/site';
 
@@ -36,6 +39,7 @@ export default function EarlyAccessForm() {
           role,
           name: data.name,
           email: data.email,
+          university: data.university,
           source: 'landing-early-access',
         }),
       });
@@ -62,7 +66,18 @@ export default function EarlyAccessForm() {
       <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
       <fieldset className="grid gap-2.5">
         <legend className="mb-2.5 text-sm font-medium text-ink-strong">I am a</legend>
-        <RadioGroup value={role} onValueChange={(v) => setRole(v as typeof role)} className="grid-cols-1 gap-2.5 sm:grid-cols-3" aria-label="I am a">
+        {/* Phones: a drop-down. Larger screens: the three buttons below. */}
+        <div className="sm:hidden">
+          <Select value={role} onValueChange={(v) => setRole(v as typeof role)}>
+            <SelectTrigger aria-label="I am a" />
+            <SelectContent>
+              {ROLES.map((r) => (
+                <SelectItem key={r} value={r}>{r}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        <RadioGroup value={role} onValueChange={(v) => setRole(v as typeof role)} className="hidden gap-2.5 sm:grid sm:grid-cols-3" aria-label="I am a">
           {ROLES.map((r, i) => (
             <RadioGroupItem key={r} value={r} id={`role-${r}`}>
               {r}
@@ -79,15 +94,19 @@ export default function EarlyAccessForm() {
         <Label htmlFor="ea-email">Email</Label>
         <Input id="ea-email" name="email" type="email" autoComplete="email" required placeholder="you@school.edu.ng" />
       </div>
+      <div className="grid gap-2.5">
+        <Label htmlFor="ea-university">University</Label>
+        <UniversityPicker id="ea-university" name="university" />
+      </div>
 
       <button
         type="submit"
         disabled={status === 'submitting'}
-        className="group mt-1 inline-flex h-14 w-full cursor-pointer items-center justify-between rounded-full bg-ink pr-2 pl-7 text-[17px] font-medium text-white transition-colors duration-200 outline-none hover:bg-[#2B2B2B] focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-wait disabled:opacity-80"
+        className={cn(buttonVariants({ variant: 'dark', size: 'lg' }), 'group mt-1 h-12 w-full justify-between rounded-full pr-2 pl-5 disabled:opacity-80')}
       >
         <span>{status === 'submitting' ? 'Joining…' : 'Join the list'}</span>
-        <span className="grid size-10 place-items-center rounded-full bg-lavender text-indigo transition-colors duration-200 group-hover:bg-white">
-          {status === 'submitting' ? <SpinnerGap className="size-5 animate-spin" aria-hidden="true" /> : <ArrowRight weight="bold" className="size-5" aria-hidden="true" />}
+        <span className="grid size-8 place-items-center rounded-full bg-lavender text-indigo transition-colors duration-200 group-hover:bg-white">
+          {status === 'submitting' ? <SpinnerGap className="size-4 animate-spin" aria-hidden="true" /> : <ArrowRight weight="bold" className="size-4" aria-hidden="true" />}
         </span>
       </button>
 
