@@ -9,7 +9,7 @@ export const site = {
   // Early access sign-ups are emailed here (via FormSubmit unless PUBLIC_FORM_ENDPOINT is set).
   formEmail: 'divacacampusupdate@gmail.com',
   links: {
-    app: '#',            // "Go to app"
+    app: '/#get-app',    // "Go to app" → scrolls to the App Store / Google Play section
     earlyAccess: '#early-access',    // "Get early access" → scrolls to the sign-up section
     bringToSchool: '#early-access',  // "Bring it to my school" → same sign-up section (choose "School admin")
     privacy: '/privacy',

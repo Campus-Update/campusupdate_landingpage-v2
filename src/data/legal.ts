@@ -1,7 +1,7 @@
 // Legal page copy. DRAFTS - have a lawyer review before launch (see TODOs in README / chat).
 export type Block = { p: string } | { ul: string[] };
 export type Section = { id: string; title: string; body: Block[] };
-export const legalUpdated = '3 December 2026';
+export const legalUpdated = '25 December 2026';
 
 export const privacy: Section[] = [
   { id: 'who-we-are', title: 'Who we are', body: [
@@ -20,7 +20,7 @@ export const privacy: Section[] = [
       'Technical data needed to run the service, such as your IP address and error logs.',
     ] },
     { p: 'Posts you save stay on your phone; we do not upload them. The app does not collect your location, contacts or photos other than a profile photo you pick yourself, and it does not use advertising identifiers.' },
-    { p: 'On this website, if you join the early access list, we collect your name, email address and whether you are a student, staff member or school admin. Our hosting provider also keeps short-lived server logs, such as your IP address and browser type.' },
+    { p: 'On this website, if you join the early access list, we collect your name, email address, university and whether you are a student, staff member or school admin. Our hosting provider also keeps short-lived server logs, such as your IP address and browser type.' },
   ]},
   { id: 'how-we-use-it', title: 'How we use it', body: [
     { ul: [

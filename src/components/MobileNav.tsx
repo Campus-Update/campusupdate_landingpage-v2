@@ -64,10 +64,12 @@ export default function MobileNav({ links, appHref, earlyAccessHref = '/#early-a
               Get early access
             </a>
           </SheetClose>
-          <a href={appHref} className={buttonVariants({ variant: 'brand', size: 'lg' }) + ' w-full'}>
-            Go to app
-            <ArrowRight weight="bold" aria-hidden="true" />
-          </a>
+          <SheetClose asChild>
+            <a href={appHref} className={buttonVariants({ variant: 'brand', size: 'lg' }) + ' w-full'}>
+              Go to app
+              <ArrowRight weight="bold" aria-hidden="true" />
+            </a>
+          </SheetClose>
         </div>
       </SheetContent>
     </Sheet>
