@@ -63,7 +63,7 @@ function Publish({ label }: { label: string }) {
         <div className={cn('mb-3 flex items-center gap-2 px-1 transition-opacity duration-300', sent && 'opacity-0')}>
           <span className="grid size-8 place-items-center rounded-full bg-indigo text-[11px] font-semibold text-white">FA</span>
           <div className="leading-tight">
-            <p className="text-[13px] font-semibold text-ink-strong">FOCIT Admin</p>
+            <p className="text-[13px] font-semibold text-ink-strong">School Admin</p>
             <p className="flex items-center gap-1 text-[11px] text-[#177A3C]"><SealCheck weight="fill" className="size-3.5" />Authorised admin</p>
           </div>
         </div>
@@ -121,7 +121,7 @@ function Target({ label }: { label: string }) {
         <div className={cn(card, 'p-4')}>
           <p className="text-[11px] font-medium tracking-wide text-gray uppercase">Send to</p>
           <dl className="mt-3 grid gap-3 text-[13px]">
-            <div><dt className="text-gray">Faculty</dt><dd className="mt-1 rounded-lg bg-secondary px-3 py-2 font-medium text-ink">FOCIT</dd></div>
+            <div><dt className="text-gray">Faculty</dt><dd className="mt-1 rounded-lg bg-secondary px-3 py-2 font-medium text-ink">Faculty of Science</dd></div>
             <div><dt className="text-gray">Department</dt><dd className="mt-1 rounded-lg bg-secondary px-3 py-2 font-medium text-ink">Computer Science</dd></div>
             <div>
               <dt className="text-gray" id="level-label">Level</dt>

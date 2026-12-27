@@ -35,7 +35,7 @@ export function AnnouncementsFloating() {
       <span className="inline-flex items-center gap-1 rounded-full bg-[#E4F5EA] px-2.5 py-1 text-[13px] font-semibold text-[#177A3C]">
         <SealCheck weight="fill" className="size-4" />Official
       </span>
-      <p className="mt-2 text-[13px] leading-snug text-gray">Posted by FOCIT Admin</p>
+      <p className="mt-2 text-[13px] leading-snug text-gray">Posted by School Admin</p>
     </Card>
   );
 }

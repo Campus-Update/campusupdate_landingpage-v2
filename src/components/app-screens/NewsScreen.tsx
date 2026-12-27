@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils';
 
 const tabs = ['All', 'For You', 'General', 'Campus', 'Technology', 'Health'];
 const items = [
-  { cat: 'Campus', title: 'FOCIT introduces machine learning elective for 400 level' },
+  { cat: 'Campus', title: 'Computer Science introduces machine learning elective for 400 level' },
   { cat: 'General', title: 'New Library Wing Opens Ahead of Schedule' },
 ];
 

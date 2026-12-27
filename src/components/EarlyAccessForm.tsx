@@ -56,7 +56,7 @@ export default function EarlyAccessForm() {
       <div role="status" className="flex min-h-[360px] flex-col items-center justify-center gap-3 px-4 text-center">
         <CheckCircle weight="fill" className="size-14 text-indigo" aria-hidden="true" />
         <h3 className="text-3xl leading-tight">You’re on the list.</h3>
-        <p className="max-w-[22em] text-gray">Thanks! We’ll email you as soon as the FOCIT pilot opens.</p>
+        <p className="max-w-[22em] text-gray">Thanks! We’ll email you when Campus Update opens at your university.</p>
       </div>
     );
   }
@@ -92,7 +92,7 @@ export default function EarlyAccessForm() {
       </div>
       <div className="grid gap-2.5">
         <Label htmlFor="ea-email">Email</Label>
-        <Input id="ea-email" name="email" type="email" autoComplete="email" required placeholder="you@school.edu.ng" />
+        <Input id="ea-email" name="email" type="email" autoComplete="email" required placeholder="you@university.edu" />
       </div>
       <div className="grid gap-2.5">
         <Label htmlFor="ea-university">University</Label>

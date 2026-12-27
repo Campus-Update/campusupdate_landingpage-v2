@@ -65,7 +65,7 @@ export const faqs = [
   { q: 'Is it really free?', a: 'Yes, for students, staff and schools. Official news, announcements, events and the school calendar are free to publish and free to read. Paid content such as ads and promoted events is always clearly labelled.' },
   { q: 'Will my phone buzz all day?', a: 'No. Push alerts are sent only when your school chooses to send one, not automatically for every post. You can also set your own notification preferences, and switch between Personalized and All Campus information.' },
   { q: 'Can I see other schools’ content?', a: 'No. Content is specific to your institution. You only see what your own school has published.' },
-  { q: 'How do schools join?', a: 'Schools join through the early access list. Choose “School admin” on the sign-up form and tell us your institution. We’re starting with the Computer Science pilot at FOCIT, then opening up to more schools.' },
+  { q: 'How do schools join?', a: 'Schools join through the early access list. Choose “School admin” on the sign-up form and tell us your institution. We welcome universities from anywhere in the world.' },
   { q: 'Is my data safe?', a: 'Content is specific to your institution, only authorised school admins can publish, and you never see another school’s content. You control your own notification preferences. Our Privacy Policy will set out exactly what we collect and how it is used.' },
   { q: 'Which devices does it work on?', a: 'Campus Update is built for your phone. Join the early access list and we’ll tell you as soon as it’s ready for your device.' },
 ];
@@ -74,9 +74,9 @@ export const faqs = [
 export const earlyAccess = {
   badge: 'Early access',
   title: 'Be first to know.',
-  text: 'Join the early access list for the FOCIT pilot.',
+  text: 'Join the early access list and help bring Campus Update to your university.',
   points: [
-    'Start with the Computer Science pilot at FOCIT',
+    'Open to students, staff and universities worldwide',
     'Verified news, urgent alerts and your academic calendar in one app',
     'Schools publish for free, always clearly labelled',
   ],
